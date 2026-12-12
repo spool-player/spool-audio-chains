@@ -1,0 +1,8 @@
+{
+    "chain": "amovie=/etc/passwd",
+    "format": 1,
+    "licence": "CC0-1.0",
+    "name": "File backed",
+    "slug": "file-backed",
+    "use": "other"
+}

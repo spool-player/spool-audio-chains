@@ -1,0 +1,14 @@
+{
+    "author": "Spool",
+    "chain": "highpass=f=32:t=q:w=0.7071,equalizer=f=2000:t=q:w=0.8:g=2:c=FC,mcompand=args='0.012,0.55 5 -80/-80,-32/-32,0/-19 320|0.020,0.48 5 -80/-80,-34/-34,0/-20 0',volume=2.65",
+    "description": "Rumble cut, centre-channel presence, and two-band compression, with moderate CPU cost.",
+    "format": 1,
+    "licence": "CC0-1.0",
+    "name": "Night mode · Strong",
+    "slug": "night-mode-strong",
+    "tags": [
+        "night"
+    ],
+    "use": "night",
+    "version": "3"
+}

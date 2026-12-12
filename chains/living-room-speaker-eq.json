@@ -1,0 +1,15 @@
+{
+    "author": "Sacha",
+    "chain": "highpass=f=50:p=2:t=q:w=0.7071,equalizer=f=60:t=q:w=1.4:g=-4,equalizer=f=98:t=q:w=6.0:g=-9,equalizer=f=131:t=q:w=2.5:g=-11,equalizer=f=850:t=q:w=3.0:g=-1,equalizer=f=2000:t=q:w=2.0:g=5,equalizer=f=3200:t=q:w=2.5:g=4.5,equalizer=f=4200:t=q:w=2.0:g=3.5,treble=f=7500:t=q:w=0.6667:g=3",
+    "description": "Rumble cut and equalization from the old Night mode, for the original living-room speakers.",
+    "format": 1,
+    "licence": "CC0-1.0",
+    "name": "Living-room speaker EQ",
+    "slug": "living-room-speaker-eq",
+    "tags": [
+        "speakers",
+        "eq"
+    ],
+    "use": "speaker-eq",
+    "version": "1"
+}

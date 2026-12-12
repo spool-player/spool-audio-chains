@@ -1,0 +1,56 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Re-check every chain against Spool's newest validator, so a rule change
+  # that rejects a published chain turns this red instead of shipping silently.
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 # trixie
+    steps:
+      - name: Install tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git cmake ninja-build g++ qt6-base-dev ffmpeg python3 nodejs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Use Spool's newest checker
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/catalog.py bump
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.0.3
+        with:
+          path: build/checker
+          key: chain-check-${{ hashFiles('tools/spool.json') }}
+      - name: Build spool-chain-check
+        run: python3 tools/catalog.py checker
+      - name: Test the catalog tools
+        run: |
+          python3 tests/test_catalog.py
+          node --test tests/submit.test.mjs
+      - name: Check chains
+        env:
+          BASE: ${{ github.base_ref }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: |
+          if [ -n "$BASE" ]; then
+            case "$ASSOCIATION" in
+              OWNER|MEMBER|COLLABORATOR) scope= ;;
+              *) scope=--contributor ;;
+            esac
+            python3 tools/catalog.py check --base "origin/$BASE" $scope
+          else
+            python3 tools/catalog.py check
+          fi
