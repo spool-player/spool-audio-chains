@@ -1,6 +1,7 @@
 name: Check
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
   # Re-check every chain against Spool's newest validator, so a rule change
@@ -38,13 +39,12 @@ jobs:
       - name: Check chains
         env:
           BASE: ${{ github.base_ref }}
-          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          # Only people who can triage this repository can add the label.
+          TOOLING: ${{ contains(github.event.pull_request.labels.*.name, 'tooling') }}
         run: |
           if [ -n "$BASE" ]; then
-            case "$ASSOCIATION" in
-              OWNER|MEMBER|COLLABORATOR) scope= ;;
-              *) scope=--contributor ;;
-            esac
+            scope=--contributor
+            [ "$TOOLING" = true ] && scope=
             nix develop -c python3 tools/catalog.py check --base "origin/$BASE" $scope
           else
             nix develop -c python3 tools/catalog.py check
