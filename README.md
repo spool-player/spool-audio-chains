@@ -51,7 +51,7 @@ so the catalog accepts exactly what Spool accepts. Checks run on every pull requ
 - unique names, ignoring case, accents and punctuation;
 - a render of stereo and 5.1 pink noise through the graph Spool would build, with FFmpeg, which must
   run and stay below 0 dBTP;
-- contributions change only `chains/<slug>.json` (maintainers label tooling changes `tooling`).
+- a contribution only adds new `chains/<slug>.json` files; maintainers update, rename or remove chains and label such pull requests `tooling`.
 
 A weekly job re-checks every chain against Spool's newest checker.
 

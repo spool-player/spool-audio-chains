@@ -162,10 +162,30 @@ def chain_files():
     return sorted(path for path in CHAINS.glob("*") if path.name != "LICENSE")
 
 
-def changed_files(base):
-    names = subprocess.run(["git", "diff", "--name-only", "--diff-filter=ACMR", f"{base}...HEAD"],
-                           cwd=ROOT, check=True, capture_output=True, text=True).stdout.split()
-    return [ROOT / name for name in names]
+def changes(base):
+    """(status, path) for every file the branch changes since it left base; renames list the old path too."""
+    output = subprocess.run(["git", "diff", "--name-status", "-M", f"{base}...HEAD"],
+                            cwd=ROOT, check=True, capture_output=True, text=True).stdout
+    entries = []
+    for line in output.splitlines():
+        status, *paths = line.split("\t")
+        if status.startswith("R"):
+            entries += [("D", paths[0]), ("A", paths[1])]
+        else:
+            entries.append((status[0], paths[-1]))
+    return entries
+
+
+def scope_problems(entries):
+    """A contributor's pull request adds new chain files and nothing else."""
+    problems = []
+    for status, path in entries:
+        relative = pathlib.PurePosixPath(path)
+        if status != "A":
+            problems.append(f"{path}: contributions only add new chains; a maintainer updates, renames or removes them")
+        elif relative.parent != pathlib.PurePosixPath("chains") or relative.suffix != ".json":
+            problems.append(f"{path}: contributions change only chains/<slug>.json")
+    return problems
 
 
 def check(base=None, contributor=False):
@@ -180,11 +200,10 @@ def check(base=None, contributor=False):
     problems += duplicate_names(valid)
     targets = {str(path) for path in files}
     if base:
-        changed = changed_files(base)
+        entries = changes(base)
         if contributor:
-            outside = [p.relative_to(ROOT) for p in changed if p.parent != CHAINS or p.name == "LICENSE"]
-            problems += [f"{path}: contributions change only chains/<slug>.json" for path in outside]
-        targets = {str(path) for path in changed}
+            problems += scope_problems(entries)
+        targets = {str(ROOT / path) for status, path in entries if status != "D"}
     for report in valid:
         if str(pathlib.Path(report["file"]).resolve()) in targets or report["file"] in targets:
             problems += smoke(report)

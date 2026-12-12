@@ -23,10 +23,12 @@ Add `chains/<slug>.json` in the format the [README](README.md#what-a-chain-file-
 
 ## Review
 
-A maintainer listens to every chain before merging. Checks must pass, and contributions change only
-`chains/<slug>.json`. A merged chain appears in Spool's catalog after the Pages site rebuilds, usually
-within minutes. To update your chain, open another pull request that edits the same file and raises
-its `version`.
+A maintainer listens to every chain before merging. Checks must pass, and a contribution adds one new
+`chains/<slug>.json` and changes nothing else. A merged chain appears in Spool's catalog after the Pages
+site rebuilds, usually within minutes.
+
+Updating, renaming or removing a published chain goes through a maintainer for now: open an issue
+describing the change (or a pull request a maintainer can take over), and they will make it.
 
 By opening a pull request you confirm that you made the chain or may release it, and you dedicate it
 to the public domain under [CC0 1.0](chains/LICENSE).
