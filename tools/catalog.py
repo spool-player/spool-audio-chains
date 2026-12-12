@@ -84,13 +84,16 @@ def build_checker():
                 if member.isfile() and relative in SOURCES:
                     target = source / relative
                     target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(tar.extractfile(member).read())
+                    target.write_bytes(tar.extractfile(member).read())  # type: ignore[union-attr]
         missing = [path for path in SOURCES if not (source / path).exists()]
         if missing:
             fail(f"Spool {commit[:12]} has no {', '.join(missing)}")
-        subprocess.run(["cmake", "-S", source / "tools/chain-check", "-B", BUILD / "cmake", "-G", "Ninja",
-                        "-DCMAKE_BUILD_TYPE=Release"], check=True, stdout=subprocess.DEVNULL)
-        subprocess.run(["cmake", "--build", BUILD / "cmake"], check=True, stdout=subprocess.DEVNULL)
+        for command in (["cmake", "-S", source / "tools/chain-check", "-B", BUILD / "cmake", "-G", "Ninja",
+                         "-DCMAKE_BUILD_TYPE=Release"], ["cmake", "--build", BUILD / "cmake"]):
+            result = subprocess.run(command, capture_output=True, text=True)
+            if result.returncode != 0:
+                print(result.stdout[-6000:], result.stderr[-4000:], sep="\n", file=sys.stderr)
+                fail("could not build spool-chain-check")
         shutil.copy2(BUILD / "cmake" / "spool-chain-check", CHECKER)
     stamp.write_text(json.dumps(spec))
 
