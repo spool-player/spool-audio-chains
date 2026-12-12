@@ -56,7 +56,7 @@ so the catalog accepts exactly what Spool accepts. Checks run on every pull requ
 A weekly job re-checks every chain against Spool's newest checker.
 
 ```
-python3 tools/catalog.py checker     # build the pinned checker (needs cmake, ninja, Qt 6 Core)
+python3 tools/catalog.py checker     # build the pinned checker (`nix develop` provides cmake, ninja, Spool’s Qt and FFmpeg)
 python3 tools/catalog.py check       # check every chain (needs ffmpeg)
 python3 tools/catalog.py site _site  # build what Pages serves
 python3 tests/test_catalog.py && node --test tests/submit.test.mjs
