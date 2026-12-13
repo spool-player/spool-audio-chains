@@ -1,0 +1,14 @@
+{
+    "author": "Spool",
+    "chain": "mcompand=args='0.018,0.55 5 -80/-80,-24/-24,0/-10 320|0.024,0.5 5 -80/-80,-28/-28,0/-12 0',volume=1.65",
+    "description": "Separate bass and mid/treble compression for mixed viewing, with moderate CPU cost.",
+    "format": 1,
+    "licence": "CC0-1.0",
+    "name": "Night mode · Standard",
+    "slug": "night-mode-standard",
+    "tags": [
+        "night"
+    ],
+    "use": "night",
+    "version": "4"
+}

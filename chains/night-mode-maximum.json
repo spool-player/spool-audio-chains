@@ -1,0 +1,14 @@
+{
+    "author": "Spool",
+    "chain": "highpass=f=40:t=q:w=0.7071,equalizer=f=2000:t=q:w=0.8:g=4:c=FC,mcompand=args='0.014,0.74 5 -80/-80,-39/-39,0/-27 150|0.009,0.58 5 -80/-80,-42/-42,0/-30 500|0.035,0.58 5 -80/-80,-43/-43,0/-31 3200|0.025,0.44 5 -80/-80,-40/-40,0/-29 0',volume=4",
+    "description": "Rumble cut, centre-channel presence, four-band compression with slow bass release, at the highest CPU cost.",
+    "format": 1,
+    "licence": "CC0-1.0",
+    "name": "Night mode · Maximum",
+    "slug": "night-mode-maximum",
+    "tags": [
+        "night"
+    ],
+    "use": "night",
+    "version": "3"
+}

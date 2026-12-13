@@ -1,0 +1,51 @@
+name: Check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+  # Re-check every chain against Spool's newest validator, so a rule change
+  # that rejects a published chain turns this red instead of shipping silently.
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      # The flake locks Spool's own nixpkgs, so the checker builds against Spool's Qt.
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - name: Use Spool's newest checker
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: nix develop -c python3 tools/catalog.py bump
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.0.3
+        with:
+          path: build/checker
+          key: chain-check-${{ hashFiles('tools/spool.json', 'flake.lock') }}
+      - name: Build spool-chain-check
+        run: nix develop -c python3 tools/catalog.py checker
+      - name: Test the catalog tools
+        run: |
+          nix develop -c python3 tests/test_catalog.py
+          nix develop -c node --test tests/submit.test.mjs
+      - name: Check chains
+        env:
+          BASE: ${{ github.base_ref }}
+          # Only people who can triage this repository can add the label.
+          TOOLING: ${{ contains(github.event.pull_request.labels.*.name, 'tooling') }}
+        run: |
+          if [ -n "$BASE" ]; then
+            scope=--contributor
+            [ "$TOOLING" = true ] && scope=
+            nix develop -c python3 tools/catalog.py check --base "origin/$BASE" $scope
+          else
+            nix develop -c python3 tools/catalog.py check
+          fi

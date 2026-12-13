@@ -1,0 +1,16 @@
+{
+    "author": "Sacha",
+    "chain": "highpass=f=38:t=q:w=0.707107,bass=f=70:t=q:w=0.707107:g=1.75,highpass=f=38:t=q:w=0.707107,equalizer=f=60:t=q:w=1.4:g=1.5,equalizer=f=98:t=q:w=8:g=-12.5,equalizer=f=131:t=q:w=2.5:g=-10,equalizer=f=850:t=q:w=3:g=-2,equalizer=f=2000:t=q:w=2:g=3,equalizer=f=4200:t=q:w=2:g=2.5,highshelf=f=7500:t=q:w=0.666667:g=2,aexciter=amount=0.501187:drive=8.5:blend=-10:freq=7500:ceil=16000",
+    "description": "G2 3 speaker EQ with approximate bass enhancement, excitation and limiting.",
+    "finalizer": "alimiter=limit=0.891251:attack=5:release=20:level=0:latency=1",
+    "format": 1,
+    "licence": "CC0-1.0",
+    "name": "G2 speakers",
+    "slug": "g2-speakers",
+    "tags": [
+        "speakers",
+        "eq"
+    ],
+    "use": "speaker-eq",
+    "version": "1"
+}

@@ -1,0 +1,9 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #111; color: #eee; }
+main { max-width: 44rem; margin: 0 auto; padding: 1.5rem; }
+pre { background: #000; padding: 1rem; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+a { color: #8cf; }
+.note { color: #bbb; font-size: 0.9rem; }
+.problem { color: #f99; }
+.button { display: inline-block; padding: 0.75rem 1.25rem; background: #2a6; color: #fff; border-radius: 0.4rem; text-decoration: none; }
+.button.disabled { background: #444; color: #999; pointer-events: none; }
+label { display: block; margin: 1rem 0; }

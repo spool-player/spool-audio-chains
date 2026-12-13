@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Share an audio chain with Spool</title>
+<link rel="stylesheet" href="submit.css">
+<script type="module" src="submit.js"></script>
+</head>
+<body>
+<main>
+<h1>Share an audio chain</h1>
+<p id="problem" class="problem" hidden></p>
+<section id="chain" hidden>
+  <h2 id="name"></h2>
+  <p id="description"></p>
+  <p>This file will be proposed as <code id="filename"></code>:</p>
+  <pre id="file"></pre>
+  <p class="note">The file and your GitHub account name will be public. Spool adds no device or account
+    identifiers. A maintainer reviews every chain before it reaches the catalog.</p>
+  <label><input type="checkbox" id="consent"> I release this chain under
+    <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so anyone may use it.</label>
+  <p id="paste" class="note" hidden>This chain is too long to fill in automatically. Copy it, then paste it into
+    the file GitHub opens. <button type="button" id="copy">Copy the file</button></p>
+  <p><a id="open" class="button disabled" aria-disabled="true" rel="noreferrer">Open the pull request on GitHub</a></p>
+  <p class="note">GitHub asks you to sign in, makes your own copy of the catalog, and opens the pull request.</p>
+</section>
+</main>
+</body>
+</html>

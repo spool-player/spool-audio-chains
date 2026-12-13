@@ -1,0 +1,14 @@
+{
+    "author": "Spool",
+    "chain": "acompressor=threshold=0.10:ratio=1.4:attack=650:release=1600:makeup=1.1:detection=rms,volume=1.16",
+    "description": "Gentle slow RMS compression with low CPU cost.",
+    "format": 1,
+    "licence": "CC0-1.0",
+    "name": "Night mode · Light",
+    "slug": "night-mode-light",
+    "tags": [
+        "night"
+    ],
+    "use": "night",
+    "version": "3"
+}
